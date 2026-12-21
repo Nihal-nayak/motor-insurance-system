@@ -1,0 +1,35 @@
+# AI Vehicle Damage Assessment Service - Dependencies
+# Install with: pip install -r requirements.txt
+
+# Web framework
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+
+# Image processing
+Pillow>=10.0.0
+opencv-python-headless>=4.8.0
+
+# Scientific computing & machine learning
+numpy>=1.26.0
+scikit-learn>=1.4.0
+
+# Data validation & configuration
+pydantic>=2.7.0
+pydantic-settings>=2.2.0
+
+# HTTP client (for testing)
+httpx>=0.27.0
+
+# PyTorch & Torchvision for Faster R-CNN object detection
+# For CPU installation:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+# For NVIDIA GPU (CUDA 12.4):
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
+torch>=2.2.0
+torchvision>=0.17.0
+
+# Multipart form-data handling for image upload
+python-multipart>=0.0.9
+
+# Testing framework
+pytest>=8.0.0

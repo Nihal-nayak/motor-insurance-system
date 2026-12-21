@@ -1,0 +1,50 @@
+
+spring:
+  application:
+    name: motor-insurance
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/motor_insurance_db
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+server:
+  port: 8080
+
+app:
+  file-storage:
+    location: uploads/evidence
+
+  # JWT Authentication configuration.
+  jwt:
+    # Must be supplied via environment variable JWT_SECRET (minimum 32 bytes / 256 bits for HS256).
+    secret: ${JWT_SECRET:}
+    # Token expiration in milliseconds (default: 86400000 ms = 24 hours).
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+    # Token issuer claim.
+    issuer: ${JWT_ISSUER:motor-insurance-platform}
+
+  # AI damage assessment service integration.
+  # The Python FastAPI service must be running on this URL.
+  ai:
+    damage-assessment:
+      base-url: http://localhost:8000
+      # Milliseconds to wait while establishing a connection.
+      connect-timeout-ms: 5000
+      # Milliseconds to wait for the AI inference response.
+      # Set higher than connect because inference takes several seconds.
+      read-timeout-ms: 30000

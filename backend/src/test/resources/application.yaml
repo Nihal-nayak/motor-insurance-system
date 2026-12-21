@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: motor-insurance-test
+
+app:
+  file-storage:
+    location: target/test-uploads
+  jwt:
+    secret: "test-jwt-secret-key-at-least-32-bytes-long-for-tests-only!"
+    expiration-ms: 3600000
+    issuer: "motor-insurance-test"
+  ai:
+    damage-assessment:
+      base-url: http://localhost:8000
+      connect-timeout-ms: 5000
+      read-timeout-ms: 30000

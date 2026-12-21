@@ -1,49 +1,9 @@
-HELP.md
-target/
-
-!**/src/main/**/target/
-!**/src/test/**/target/
-
-### STS ###
-.apt_generated
-.classpath
-.factorypath
-.project
-.settings
-.springBeans
-.sts4-cache
-
-### IntelliJ IDEA ###
-.idea
-*.iws
-*.iml
-*.ipr
-
-### NetBeans ###
-/nbproject/private/
-/nbbuild/
-/dist/
-/nbdist/
-/.nb-gradle/
-build/
-!**/src/main/**/build/
-!**/src/test/**/build/
-
-### VS Code ###
-.vscode/
-
-# Environment variables and secrets
-.env
-.env.*
-!.env.example
-
-# Local application configuration
-application-local.yml
-application-local.properties
-
-# Logs
+**/node_modules/
+**/venv/
+**/target/
+**/.env
+**/*.pem
+**/*.key
+**/uploads/
+**/__pycache__/
 *.log
-
-# OS files
-.DS_Store
-Thumbs.db
